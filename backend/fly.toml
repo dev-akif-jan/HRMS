@@ -1,0 +1,36 @@
+# Fly.io — API (FastAPI). From this directory:
+#   fly launch --no-deploy   # once, then edit app name / region if needed
+#   fly secrets set DATABASE_URL="postgresql+asyncpg://..." SECRET_KEY="..." CORS_ORIGINS="https://your-app.fly.dev"
+#   fly deploy
+#
+# DATABASE_URL: use postgresql+asyncpg:// (not postgres://) for this codebase.
+# CORS_ORIGINS: comma-separated, no spaces — your frontend origin(s) only.
+
+app = "company-platform-api"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  # 0 = cheapest (cold starts ~few seconds). Use 1 for always-on internal tool.
+  min_machines_running = 0
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "15s"
+  method = "GET"
+  path = "/docs"
+  timeout = "5s"

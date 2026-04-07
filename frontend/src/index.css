@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #0f1117;
+  --color-panel: #161922;
+  --color-border: #252a36;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+}
+
+:root {
+  --ce-bg: #0b0d12;
+  --ce-aside: #0f1117;
+  --ce-header-bg: rgb(11 13 18 / 0.8);
+  --ce-card: #12141c;
+  --ce-card-hover: #16181f;
+  --ce-input: #0b0d12;
+  --ce-modal: #16181f;
+  --ce-fg: #ffffff;
+  --ce-body: #e2e8f0;
+  --ce-muted: #64748b;
+  --ce-border: rgb(255 255 255 / 0.1);
+  --ce-table-head: rgb(255 255 255 / 0.03);
+  --ce-subtle-hover: rgb(255 255 255 / 0.05);
+  --ce-brand-label: rgb(199 210 254 / 0.9);
+  --ce-nav-muted: #94a3b8;
+  --ce-nav-hover-text: #e2e8f0;
+  --ce-shadow-login: rgb(0 0 0 / 0.4);
+}
+
+html[data-theme='light'] {
+  --ce-bg: #f1f5f9;
+  --ce-aside: #ffffff;
+  --ce-header-bg: rgb(255 255 255 / 0.92);
+  --ce-card: #ffffff;
+  --ce-card-hover: #f8fafc;
+  --ce-input: #f8fafc;
+  --ce-modal: #ffffff;
+  --ce-fg: #0f172a;
+  --ce-body: #334155;
+  --ce-muted: #64748b;
+  --ce-border: #e2e8f0;
+  --ce-table-head: #f1f5f9;
+  --ce-subtle-hover: #f1f5f9;
+  --ce-brand-label: #4f46e5;
+  --ce-nav-muted: #64748b;
+  --ce-nav-hover-text: #0f172a;
+  --ce-shadow-login: rgb(15 23 42 / 0.12);
+}
+
+@layer base {
+  body {
+    @apply min-h-screen antialiased;
+    font-family: var(--font-sans);
+    background-color: var(--ce-bg);
+    color: var(--ce-body);
+  }
+}
+
+/* Light theme: remap common dark-only utility classes (keep white text on solid accent buttons). */
+html[data-theme='light'] .text-white {
+  color: var(--ce-fg);
+}
+html[data-theme='light'] .bg-indigo-600.text-white,
+html[data-theme='light'] .bg-indigo-500.text-white,
+html[data-theme='light'] .bg-indigo-600\/35.text-white,
+html[data-theme='light'] .bg-emerald-600.text-white,
+html[data-theme='light'] .bg-emerald-500.text-white,
+html[data-theme='light'] .bg-red-600.text-white,
+html[data-theme='light'] .bg-red-600\/80.text-white,
+html[data-theme='light'] .bg-cyan-600.text-white,
+html[data-theme='light'] .bg-cyan-500.text-white,
+html[data-theme='light'] .hover\:bg-indigo-500.text-white,
+html[data-theme='light'] .hover\:bg-emerald-500.text-white,
+html[data-theme='light'] .hover\:bg-red-600.text-white,
+html[data-theme='light'] .hover\:bg-cyan-500.text-white {
+  color: #ffffff !important;
+}
+html[data-theme='light'] .text-slate-200 {
+  color: var(--ce-body) !important;
+}
+html[data-theme='light'] .border-white\/5 {
+  border-color: var(--ce-border) !important;
+}
+html[data-theme='light'] .border-white\/15 {
+  border-color: var(--ce-border) !important;
+}
+html[data-theme='light'] .border-white\/20 {
+  border-color: var(--ce-border) !important;
+}
+html[data-theme='light'] .bg-white\/5 {
+  background-color: var(--ce-subtle-hover) !important;
+}
+html[data-theme='light'] .bg-white\/10 {
+  background-color: var(--ce-table-head) !important;
+}
+html[data-theme='light'] .hover\:bg-white\/10:hover {
+  background-color: var(--ce-subtle-hover) !important;
+}
+html[data-theme='light'] .hover\:bg-white\/15:hover {
+  background-color: var(--ce-border) !important;
+}
+html[data-theme='light'] .hover\:text-white:hover {
+  color: var(--ce-fg) !important;
+}
+html[data-theme='light'] input[type='date'],
+html[data-theme='light'] input[type='datetime-local'] {
+  color-scheme: light;
+}
